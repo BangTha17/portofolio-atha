@@ -200,7 +200,7 @@ export default function Home() {
 
       {/* ----------------- SECTIONS FLOW ----------------- */}
 
-      {/* SECTION 1: ABOUT ME (GELAP - FULL LAYAR ROW) */}
+      {/* SECTION 1: ABOUT ME */}
       <section
         id="about"
         className="bg-grid-dark relative overflow-hidden py-24 md:py-32"
@@ -233,12 +233,13 @@ export default function Home() {
               </a>
             </div>
           </div>
-          {/* KODE BARU: PASTE DI SINI */}
+
           <div className="w-56 h-56 sm:w-64 sm:h-64 md:w-80 md:h-80 lg:w-[360px] lg:h-[360px] relative rounded-2xl border border-zinc-800 p-2 bg-zinc-900/20 backdrop-blur-sm overflow-hidden group shadow-2xl md:shrink-0">
             <Image
               src="/foto-atha.jpg"
               alt={t.about.photoLabel}
               fill
+              sizes="(max-w-768px) 224px, (max-w-1024px) 320px, 360px"
               className="object-cover rounded-xl transition-all duration-500 scale-100 group-hover:scale-105 border border-zinc-800/50"
               priority
             />
@@ -246,7 +247,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* SECTION 2: SKILLS (KINI FULL WIDTH SECARA HORIZONTAL - TANPA KOTAK MENGATUNG) */}
+      {/* SECTION 2: SKILLS */}
       <section
         id="skills"
         className="w-full bg-white text-black bg-grid-light py-24 border-y border-zinc-200"
@@ -286,7 +287,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* SECTION 3: PORTFOLIO (GELAP - FULL ROW) */}
+      {/* SECTION 3: PORTFOLIO (SUDAH DIOPTIMASI SUPER RINGAN) */}
       <section id="portfolio" className="bg-[#060608] bg-grid-dark py-24">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-12">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
@@ -342,17 +343,20 @@ export default function Home() {
                   <p className="text-zinc-400 text-xs leading-relaxed">
                     {lang === "id" ? item.descId : item.descEn}
                   </p>
-                  {/* POTONGAN KODE BARU: PASTE DI DALAM GRID PORTOFOLIO */}
+
+                  {/* NEXT.JS OPTIMIZED THUMBNAIL (JAUH LEBIH ENTENG & GENERATE WEBP OTOMATIS) */}
                   {item.category === "design" && item.image && (
                     <div
                       onClick={() => setPreviewImage(item.image!)}
                       className="mt-4 relative aspect-square w-full rounded-xl overflow-hidden border border-zinc-900 bg-zinc-900/30 cursor-pointer group/img"
                     >
-                      {/* object-cover memaksa gambar jadi kotak rapi di kartu tanpa ngerusak preview aslinya pas diklik */}
-                      <img
+                      <Image
                         src={item.image}
                         alt={item.title}
-                        className="w-full h-full object-cover transition-transform duration-500 scale-100 group-hover/img:scale-105 opacity-95 group-hover/img:opacity-100"
+                        fill
+                        sizes="(max-w-640px) 100vw, (max-w-1024px) 50vw, 400px"
+                        className="object-cover transition-transform duration-500 scale-100 group-hover/img:scale-105 opacity-95 group-hover/img:opacity-100"
+                        loading="lazy"
                       />
                       <div className="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 group-hover/img:opacity-100 transition-opacity duration-300">
                         <span className="bg-white text-black text-[10px] font-black px-3 py-2 rounded-lg flex items-center gap-1.5 uppercase tracking-wider shadow-lg">
@@ -385,7 +389,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* SECTION 4: WORK EXPERIENCE (KINI FULL WIDTH SECARA HORIZONTAL - BLEND SEMPURNA) */}
+      {/* SECTION 4: WORK EXPERIENCE */}
       <section
         id="experience"
         className="w-full bg-white text-black bg-grid-light py-24 border-y border-zinc-200"
@@ -433,7 +437,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* SECTION 5: CONTACT (GELAP - FULL ROW) */}
+      {/* SECTION 5: CONTACT */}
       <section
         id="contact"
         className="bg-[#0c0c0e] text-white bg-grid-dark border-t border-zinc-900 py-24"
@@ -559,21 +563,27 @@ export default function Home() {
         </div>
       </section>
 
-      {/* MODAL PREVIEW */}
+      {/* MODAL PREVIEW (SUDAH DIOPTIMASI PAKAI NEXT.JS IMAGE LAZY LAYOUT) */}
       {previewImage && (
         <div className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4 transition-all">
           <div className="relative max-w-4xl w-full max-h-[85vh] bg-zinc-950 border border-zinc-800 p-2 rounded-xl flex flex-col items-center">
             <button
               onClick={() => setPreviewImage(null)}
-              className="absolute -top-12 right-0 sm:-right-2 text-white hover:text-zinc-400 transition-colors bg-zinc-900 p-2 rounded-full border border-zinc-800 cursor-pointer"
+              className="absolute -top-12 right-0 sm:-right-2 text-white hover:text-zinc-400 transition-colors bg-zinc-900 p-2 rounded-full border border-zinc-800 cursor-pointer z-10"
             >
               <X size={20} />
             </button>
-            <img
-              src={previewImage}
-              alt="Preview Desain"
-              className="w-full max-h-[80vh] object-contain rounded-lg"
-            />
+            {/* Mengubah kontainer modal menjadi responsif Next.js Image agar loading aset raksasa tidak membekukan browser */}
+            <div className="relative w-full h-[70vh] sm:h-[80vh]">
+              <Image
+                src={previewImage}
+                alt="Preview Desain"
+                fill
+                sizes="(max-w-1200px) 100vw, 1200px"
+                className="object-contain rounded-lg"
+                priority
+              />
+            </div>
           </div>
         </div>
       )}
